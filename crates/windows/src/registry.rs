@@ -41,7 +41,7 @@ pub fn open_child(key: &RegKey, name: &str) -> std::io::Result<Option<RegKey>> {
     Ok((!link).then_some(child))
 }
 
-type Values = Vec<(String, winreg::RegValue)>;
+type Values = Vec<(String, winreg::RegValue<'static>)>;
 
 /// winreg's iterators can return the same error forever (seen on `Perflib\009`),
 /// so they must always stop at the first one.
@@ -94,7 +94,7 @@ fn reg_type(kind: u32) -> Result<RegType> {
 fn write(key: &RegKey, tree: &RegTree) -> Result<()> {
     for v in &tree.values {
         let value = winreg::RegValue {
-            bytes: v.data.clone(),
+            bytes: v.data.as_slice().into(),
             vtype: reg_type(v.kind)?,
         };
         key.set_raw_value(&v.name, &value)?;

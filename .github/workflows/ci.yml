@@ -24,3 +24,7 @@ jobs:
       - run: cargo clippy --locked --workspace --all-targets -- -D warnings
       - run: cargo test --locked --workspace
       - run: cargo build --release --locked
+      - name: Uninstall, clean and restore on this Windows
+        shell: pwsh
+        timeout-minutes: 10
+        run: ./tests/e2e.ps1

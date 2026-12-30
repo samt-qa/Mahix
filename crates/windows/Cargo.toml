@@ -8,4 +8,4 @@ repository.workspace = true
 [target.'cfg(windows)'.dependencies]
 zalix-core.workspace = true
 anyhow.workspace = true
-winreg = "0.55"
+winreg = "0.56"
