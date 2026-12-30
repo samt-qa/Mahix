@@ -1,0 +1,28 @@
+name: Bug report
+description: Something does not work as expected · شيء لا يعمل كما يجب
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? · ماذا حدث؟
+      description: What you did, what you expected, and what happened instead. Issues are public, so remove your user name and private paths.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Zalix and Windows versions · إصدار Zalix وWindows
+      placeholder: "Zalix 0.1.0, Windows 11"
+    validations:
+      required: true
+  - type: input
+    id: program
+    attributes:
+      label: The program you were removing · البرنامج الذي كنت تزيله
+  - type: textarea
+    id: output
+    attributes:
+      label: Output of the command · ناتج الأمر
+      description: For a wrong match, the output of `zalix leftovers` shows the reasons.
+      render: text
