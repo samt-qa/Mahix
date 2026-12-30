@@ -1,9 +1,9 @@
 use crate::folders::expand;
 use crate::registry::{self, WinRegistry};
 use anyhow::{Context, Result};
+use mahix_core::model::App;
+use mahix_core::quarantine::Registry;
 use winreg::RegKey;
-use zalix_core::model::App;
-use zalix_core::quarantine::Registry;
 
 const UNINSTALL: &str = r"Software\Microsoft\Windows\CurrentVersion\Uninstall";
 const SOURCES: &[(&str, &str)] = &[("hklm64", "HKLM64"), ("hklm32", "HKLM32"), ("hkcu", "HKCU")];

@@ -1,12 +1,12 @@
 <div align="center">
 
-<img src="assets/icon/icon.svg" width="96" height="96" alt="أيقونة Zalix">
+<img src="assets/icon/icon.svg" width="96" height="96" alt="أيقونة Mahix">
 
-# Zalix
+# Mahix
 
 **يزيل برامج ويندوز، ويجد ما تركته خلفها ويشرح السبب، وكل تنظيف يمكن التراجع عنه.**
 
-[![CI](https://github.com/samt-qa/Zalix/actions/workflows/ci.yml/badge.svg)](https://github.com/samt-qa/Zalix/actions/workflows/ci.yml)
+[![CI](https://github.com/samt-qa/Mahix/actions/workflows/ci.yml/badge.svg)](https://github.com/samt-qa/Mahix/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-8A1538.svg)](LICENSE)
 [![Rust](https://img.shields.io/badge/rust-stable-B8963E.svg)](https://www.rust-lang.org)
 [![Platform: Windows](https://img.shields.io/badge/platform-Windows%20x64-informational.svg)](#البناء)
@@ -18,7 +18,7 @@
 <div dir="rtl">
 
 > [!WARNING]
-> ‏Zalix في مرحلته الأولى: أداة سطر أوامر. تُختبر دورتها الكاملة على ويندوز ببرنامج وهمي مع كل تغيير، **ولم تُجرَّب بعد مع برامج حقيقية كثيرة**. جرّبها في جهاز افتراضي أولاً.
+> ‏Mahix في مرحلته الأولى: أداة سطر أوامر. تُختبر دورتها الكاملة على ويندوز ببرنامج وهمي مع كل تغيير، **ولم تُجرَّب بعد مع برامج حقيقية كثيرة**. جرّبها في جهاز افتراضي أولاً.
 
 ## ما يفعله
 
@@ -33,15 +33,15 @@
 
 | الأمر | الوظيفة | يغيّر النظام؟ |
 |---|---|---|
-| `zalix list [كلمة]` | عرض البرامج المثبتة | لا |
-| `zalix leftovers <برنامج>` | عرض البقايا مع الدرجة والأسباب | لا |
-| `zalix uninstall <برنامج>` | تشغيل مزيل البرنامج الأصلي | نعم |
-| `zalix clean <برنامج>` | معاينة التنظيف | لا |
-| `zalix clean <برنامج> --yes` | نقل البقايا إلى الحجر | نعم، مع إمكانية التراجع |
-| `zalix history` | جلسات التنظيف السابقة | لا |
-| `zalix restore <جلسة>` | إرجاع كل ما نُقل | نعم |
-| `zalix snapshot <ملف>` | لقطة للنظام | لا |
-| `zalix diff <قبل> <بعد>` | ما أضافه برنامج أثناء تثبيته | لا |
+| `mahix list [كلمة]` | عرض البرامج المثبتة | لا |
+| `mahix leftovers <برنامج>` | عرض البقايا مع الدرجة والأسباب | لا |
+| `mahix uninstall <برنامج>` | تشغيل مزيل البرنامج الأصلي | نعم |
+| `mahix clean <برنامج>` | معاينة التنظيف | لا |
+| `mahix clean <برنامج> --yes` | نقل البقايا إلى الحجر | نعم، مع إمكانية التراجع |
+| `mahix history` | جلسات التنظيف السابقة | لا |
+| `mahix restore <جلسة>` | إرجاع كل ما نُقل | نعم |
+| `mahix snapshot <ملف>` | لقطة للنظام | لا |
+| `mahix diff <قبل> <بعد>` | ما أضافه برنامج أثناء تثبيته | لا |
 
 البرامج المثبتة لجميع المستخدمين تحتاج نافذة أوامر مفتوحة كمسؤول.
 
@@ -53,7 +53,7 @@
 cargo build --release
 ```
 
-الناتج في `target/release/zalix.exe`. وللبناء من لينكس راجع [CONTRIBUTING.md](CONTRIBUTING.md).
+الناتج في `target/release/mahix.exe`. وللبناء من لينكس راجع [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## الوثائق
 
@@ -62,6 +62,6 @@ cargo build --release
 
 ## الرخصة
 
-‏Zalix من [سمت للحلول البرمجية](https://samt.qa)، برخصة [MIT](LICENSE). ولا علاقة له بـ IObit أو Bulk Crap Uninstaller.
+‏Mahix من [سمت للحلول البرمجية](https://samt.qa)، برخصة [MIT](LICENSE). ولا علاقة له بـ IObit أو Bulk Crap Uninstaller.
 
 </div>

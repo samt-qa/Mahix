@@ -1,12 +1,12 @@
 use crate::folders::program_roots;
 use crate::registry;
+use mahix_core::model::{App, Candidate, TargetKind};
+use mahix_core::normalize::{is_within, path_key};
+use mahix_core::snapshot::Snapshot;
 use std::fs;
 use std::path::Path;
 use std::time::UNIX_EPOCH;
 use winreg::RegKey;
-use zalix_core::model::{App, Candidate, TargetKind};
-use zalix_core::normalize::{is_within, path_key};
-use zalix_core::snapshot::Snapshot;
 
 const SOFTWARE: &[&str] = &[r"HKLM64\Software", r"HKLM32\Software", r"HKCU\Software"];
 

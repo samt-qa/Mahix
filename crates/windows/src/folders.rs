@@ -1,9 +1,9 @@
 use crate::registry;
 use anyhow::{Context, Result};
+use mahix_core::normalize::path_key;
+use mahix_core::protect::Protected;
 use std::env::var;
 use std::path::PathBuf;
-use zalix_core::normalize::path_key;
-use zalix_core::protect::Protected;
 
 /// Folders whose direct children usually belong to programs.
 pub fn program_roots() -> Vec<String> {
@@ -96,5 +96,5 @@ pub fn expand(s: &str) -> String {
 }
 
 pub fn data_dir() -> Result<PathBuf> {
-    Ok(PathBuf::from(var("LOCALAPPDATA").context("LOCALAPPDATA is not set")?).join("Zalix"))
+    Ok(PathBuf::from(var("LOCALAPPDATA").context("LOCALAPPDATA is not set")?).join("Mahix"))
 }

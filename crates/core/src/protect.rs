@@ -38,7 +38,7 @@ const SHARED_NAMES: &[&str] = &[
     "documents",
     "virtualstore",
     "appdata",
-    "zalix",
+    "mahix",
     "drivers",
 ];
 

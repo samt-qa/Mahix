@@ -14,6 +14,6 @@ fn main() -> std::process::ExitCode {
 
 #[cfg(not(windows))]
 fn main() {
-    eprintln!("Zalix only runs on Windows.");
+    eprintln!("Mahix only runs on Windows.");
     std::process::exit(1);
 }

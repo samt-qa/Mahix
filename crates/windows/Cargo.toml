@@ -1,11 +1,11 @@
 [package]
-name = "zalix-windows"
+name = "mahix-windows"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
 repository.workspace = true
 
 [target.'cfg(windows)'.dependencies]
-zalix-core.workspace = true
+mahix-core.workspace = true
 anyhow.workspace = true
 winreg = "0.56"

@@ -12,8 +12,8 @@ body:
   - type: input
     id: version
     attributes:
-      label: Zalix and Windows versions · إصدار Zalix وWindows
-      placeholder: "Zalix 0.1.0, Windows 11"
+      label: Mahix and Windows versions · إصدار Mahix وWindows
+      placeholder: "Mahix 0.1.0, Windows 11"
     validations:
       required: true
   - type: input
@@ -24,5 +24,5 @@ body:
     id: output
     attributes:
       label: Output of the command · ناتج الأمر
-      description: For a wrong match, the output of `zalix leftovers` shows the reasons.
+      description: For a wrong match, the output of `mahix leftovers` shows the reasons.
       render: text

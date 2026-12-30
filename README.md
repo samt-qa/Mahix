@@ -1,12 +1,12 @@
 <div align="center">
 
-<img src="assets/icon/icon.svg" width="96" height="96" alt="Zalix icon">
+<img src="assets/icon/icon.svg" width="96" height="96" alt="Mahix icon">
 
-# Zalix
+# Mahix
 
 **Removes Windows programs, finds what they left behind, says why, and can undo every cleanup.**
 
-[![CI](https://github.com/samt-qa/Zalix/actions/workflows/ci.yml/badge.svg)](https://github.com/samt-qa/Zalix/actions/workflows/ci.yml)
+[![CI](https://github.com/samt-qa/Mahix/actions/workflows/ci.yml/badge.svg)](https://github.com/samt-qa/Mahix/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-8A1538.svg)](LICENSE)
 [![Rust](https://img.shields.io/badge/rust-stable-B8963E.svg)](https://www.rust-lang.org)
 [![Platform: Windows](https://img.shields.io/badge/platform-Windows%20x64-informational.svg)](#build)
@@ -17,7 +17,7 @@
 </div>
 
 > [!WARNING]
-> Zalix is at its first stage: a command line tool. Its full cycle is tested on Windows with a made-up
+> Mahix is at its first stage: a command line tool. Its full cycle is tested on Windows with a made-up
 > program at every change, but **not yet with many real ones**. Try it in a virtual machine first.
 
 ## What it does
@@ -30,7 +30,7 @@
 - **Stays small.** One file, no runtime to install, and no network code.
 
 ```text
-> zalix leftovers "Foo Player 2.1"
+> mahix leftovers "Foo Player 2.1"
 HIGH     C:\Program Files\Acme\Foo Player
           +70  name matches "Foo Player 2.1"
           +20  inside publisher folder "Acme"
@@ -57,15 +57,15 @@ All the rules, and the known limits, are in [docs/SAFETY.md](docs/SAFETY.md) (Ar
 
 | Command | What it does | Changes the system? |
 |---|---|---|
-| `zalix list [text]` | Lists installed programs | No |
-| `zalix leftovers <program>` | Shows what belongs to a program, and why | No |
-| `zalix uninstall <program>` | Runs its uninstaller | Yes |
-| `zalix clean <program>` | Previews the cleanup | No |
-| `zalix clean <program> --yes` | Moves leftovers to quarantine | Yes, can be undone |
-| `zalix history` | Lists past cleanups | No |
-| `zalix restore <session>` | Undoes a cleanup | Yes |
-| `zalix snapshot <file>` | Saves a picture of the system | No |
-| `zalix diff <before> <after>` | Compares two pictures | No |
+| `mahix list [text]` | Lists installed programs | No |
+| `mahix leftovers <program>` | Shows what belongs to a program, and why | No |
+| `mahix uninstall <program>` | Runs its uninstaller | Yes |
+| `mahix clean <program>` | Previews the cleanup | No |
+| `mahix clean <program> --yes` | Moves leftovers to quarantine | Yes, can be undone |
+| `mahix history` | Lists past cleanups | No |
+| `mahix restore <session>` | Undoes a cleanup | Yes |
+| `mahix snapshot <file>` | Saves a picture of the system | No |
+| `mahix diff <before> <after>` | Compares two pictures | No |
 
 `list`, `leftovers`, `clean`, `history` and `diff` accept `--json`. Programs installed for all users need a terminal opened as administrator.
 
@@ -77,7 +77,7 @@ There is no release to download yet. With a current stable [Rust](https://rustup
 cargo build --release
 ```
 
-The program is then `target/release/zalix.exe`. To build from Linux, see [CONTRIBUTING.md](CONTRIBUTING.md).
+The program is then `target/release/mahix.exe`. To build from Linux, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Status
 
@@ -105,5 +105,5 @@ problems privately, as [SECURITY.md](SECURITY.md) explains.
 
 ## License
 
-Zalix is made by [Samt Software Solutions](https://samt.qa) and released under the [MIT licence](LICENSE).
+Mahix is made by [Samt Software Solutions](https://samt.qa) and released under the [MIT licence](LICENSE).
 It is not affiliated with IObit or Bulk Crap Uninstaller.

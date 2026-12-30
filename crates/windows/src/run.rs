@@ -1,11 +1,11 @@
 use crate::apps::is_registered;
 use anyhow::{anyhow, bail, Context, Result};
+use mahix_core::command::parse;
+use mahix_core::model::App;
 use std::os::windows::process::CommandExt;
 use std::path::Path;
 use std::process::Command;
 use std::time::{Duration, Instant};
-use zalix_core::command::parse;
-use zalix_core::model::App;
 
 const ERROR_ELEVATION_REQUIRED: i32 = 740;
 

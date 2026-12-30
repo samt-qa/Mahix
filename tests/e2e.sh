@@ -2,8 +2,8 @@
 # Full cycle under Wine, in a throwaway prefix: uninstall -> preview -> clean -> restore.
 # Needs: wine, mingw-w64, and a release build for x86_64-pc-windows-gnu.
 set -u
-EXE="$(cd "$(dirname "$0")/.." && pwd)/target/x86_64-pc-windows-gnu/release/zalix.exe"
-P=$(mktemp -d "$HOME/zalix-e2e.XXXXXX"); C="$P/drive_c"
+EXE="$(cd "$(dirname "$0")/.." && pwd)/target/x86_64-pc-windows-gnu/release/mahix.exe"
+P=$(mktemp -d "$HOME/mahix-e2e.XXXXXX"); C="$P/drive_c"
 WINE=$(command -v wine64 || echo /usr/lib/wine/wine64)
 w() { env -i HOME="$HOME" PATH="$PATH" WINEPREFIX="$P" WINEDEBUG=-all \
       WINEDLLOVERRIDES="mscoree,mshtml=" timeout 60 "$WINE" "$@" 2>/dev/null | tr -d '\r'; return "${PIPESTATUS[0]}"; }
@@ -70,7 +70,7 @@ ok "leftover keys are gone in both views" '[[ $G != *Sub* && $G != *View* ]]'
 ok "neighbour, unrelated and generic folders are untouched" \
    '[[ -d "$PF/Acme/Bar" && -d "$PF/Other/Foo Player" && -f "$C/Stuff/my-file.txt" ]]'
 
-ID=$(echo "$O" | sed -n 's/^Undo with: zalix restore //p')
+ID=$(echo "$O" | sed -n 's/^Undo with: mahix restore //p')
 a restore "$ID" >/dev/null; rc=$?
 ok "restore succeeds" '[[ $rc -eq 0 ]]'
 ok "files are back with their content" '[[ $(cat "$LOCAL/Foo Player/cache/settings.txt") == data && -d "$PD/Foo Player" ]]'

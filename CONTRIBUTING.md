@@ -1,4 +1,4 @@
-# Contributing to Zalix
+# Contributing to Mahix
 
 Thanks for helping. Bug reports, translations, docs and code are all welcome, in English or
 Arabic. For more than a small fix, please open an issue first. See also the
@@ -17,7 +17,7 @@ cargo build --release
 On Linux, with `mingw-w64`, Wine and the `x86_64-pc-windows-gnu` target:
 
 ```sh
-cargo test -p zalix-core
+cargo test -p mahix-core
 cargo build --release --target x86_64-pc-windows-gnu && tests/e2e.sh
 ```
 

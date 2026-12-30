@@ -2,18 +2,18 @@
 
 ## Supported versions
 
-Zalix is before 1.0. Security fixes go into the `main` branch and the latest version.
+Mahix is before 1.0. Security fixes go into the `main` branch and the latest version.
 
 ## Reporting a vulnerability
 
 Please **do not open a public issue** for a security problem. Open the
-[Security tab](https://github.com/samt-qa/Zalix/security) of this repository and choose **Report a
-vulnerability**. Please include what it allows, the steps that show it, and your versions of Zalix
+[Security tab](https://github.com/samt-qa/Mahix/security) of this repository and choose **Report a
+vulnerability**. Please include what it allows, the steps that show it, and your versions of Mahix
 and Windows.
 
 ## Of particular interest
 
-Zalix moves folders and deletes registry keys, often as administrator, so these matter most:
+Mahix moves folders and deletes registry keys, often as administrator, so these matter most:
 
 - moving or deleting anything that [the safety rules](docs/SAFETY.md) protect,
 - following a link or junction out of the intended folder,

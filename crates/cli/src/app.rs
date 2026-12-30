@@ -1,20 +1,20 @@
 use anyhow::{bail, Context, Result};
 use clap::{Parser, Subcommand};
+use mahix_core::model::{App, Confidence, Leftover, TargetKind};
+use mahix_core::normalize::is_within;
+use mahix_core::quarantine::{Quarantine, Session, State};
+use mahix_core::score::score;
+use mahix_core::snapshot::{diff, Snapshot};
+use mahix_windows::{apps, folders, registry::WinRegistry, run as runner, scan};
 use std::fs;
 use std::io::{BufReader, BufWriter, Write};
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
-use zalix_core::model::{App, Confidence, Leftover, TargetKind};
-use zalix_core::normalize::is_within;
-use zalix_core::quarantine::{Quarantine, Session, State};
-use zalix_core::score::score;
-use zalix_core::snapshot::{diff, Snapshot};
-use zalix_windows::{apps, folders, registry::WinRegistry, run as runner, scan};
 
 #[derive(Parser)]
 #[command(
-    name = "zalix",
+    name = "mahix",
     version,
     about = "Uninstall programs, find what they left behind, undo any cleanup"
 )]
@@ -162,7 +162,7 @@ struct Target {
     installed: bool,
 }
 
-/// Installed programs, plus those removed earlier through Zalix.
+/// Installed programs, plus those removed earlier through Mahix.
 fn find(query: &str) -> Result<Target> {
     let mut all: Vec<Target> = apps::all()?
         .into_iter()
@@ -285,7 +285,7 @@ fn uninstall(query: &str, quiet: bool, wait: u64) -> Result<ExitCode> {
     let t = find(query)?;
     if !t.installed {
         bail!(
-            "\"{}\" is already removed; see: zalix leftovers \"{}\"",
+            "\"{}\" is already removed; see: mahix leftovers \"{}\"",
             t.app.name,
             t.app.id
         );
@@ -295,7 +295,7 @@ fn uninstall(query: &str, quiet: bool, wait: u64) -> Result<ExitCode> {
     let gone = runner::uninstall(&t.app, quiet, Duration::from_secs(wait))?;
     if gone {
         println!(
-            "Removed. Check what is left with: zalix leftovers \"{}\"",
+            "Removed. Check what is left with: mahix leftovers \"{}\"",
             t.app.id
         );
     } else {
@@ -336,7 +336,7 @@ fn clean(query: &str, yes: bool, include_medium: bool, json: bool) -> Result<Exi
         print_json(&s)?;
     } else {
         show_session(&s);
-        println!("Undo with: zalix restore {id}");
+        println!("Undo with: mahix restore {id}");
     }
     Ok(exit(s.items.iter().all(|i| i.state == State::Quarantined)))
 }
@@ -373,5 +373,5 @@ fn take_snapshot(file: &Path) -> Result<()> {
 
 fn read_snapshot(file: &Path) -> Result<Snapshot> {
     let f = fs::File::open(file).with_context(|| format!("cannot open {}", file.display()))?;
-    serde_json::from_reader(BufReader::new(f)).context("not an Zalix snapshot")
+    serde_json::from_reader(BufReader::new(f)).context("not an Mahix snapshot")
 }

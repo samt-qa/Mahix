@@ -174,6 +174,37 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32a66949e030da00e8c7d4434b251670a91556f4144941d37452769c25d58a53"
 
 [[package]]
+name = "mahix-cli"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "clap",
+ "mahix-core",
+ "mahix-windows",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "mahix-core"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "serde",
+ "serde_json",
+ "tempfile",
+]
+
+[[package]]
+name = "mahix-windows"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "mahix-core",
+ "winreg",
+]
+
+[[package]]
 name = "memchr"
 version = "2.8.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -351,37 +382,6 @@ checksum = "7d6f32a0ff4a9f6f01231eb2059cc85479330739333e0e58cadf03b6af2cca10"
 dependencies = [
  "cfg-if",
  "windows-sys 0.61.2",
-]
-
-[[package]]
-name = "zalix-cli"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "clap",
- "serde",
- "serde_json",
- "zalix-core",
- "zalix-windows",
-]
-
-[[package]]
-name = "zalix-core"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "serde",
- "serde_json",
- "tempfile",
-]
-
-[[package]]
-name = "zalix-windows"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "winreg",
- "zalix-core",
 ]
 
 [[package]]

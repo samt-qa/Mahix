@@ -1,8 +1,8 @@
 use anyhow::{bail, Context, Result};
+use mahix_core::quarantine::{RegTree, RegValue, Registry};
 use std::io::ErrorKind;
 use winreg::enums::*;
 use winreg::{RegKey, HKEY};
-use zalix_core::quarantine::{RegTree, RegValue, Registry};
 
 /// Deep enough for any real program; stops runaway recursion.
 const MAX_DEPTH: usize = 64;
