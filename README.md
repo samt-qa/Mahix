@@ -6,6 +6,7 @@
 
 **Removes Windows programs, finds what they left behind, says why, and can undo every cleanup.**
 
+[![CI](https://github.com/samt-qa/Zalix/actions/workflows/ci.yml/badge.svg)](https://github.com/samt-qa/Zalix/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-8A1538.svg)](LICENSE)
 [![Rust](https://img.shields.io/badge/rust-stable-B8963E.svg)](https://www.rust-lang.org)
 [![Platform: Windows](https://img.shields.io/badge/platform-Windows%20x64-informational.svg)](#build)
@@ -16,8 +17,8 @@
 </div>
 
 > [!WARNING]
-> Zalix is at its first stage: a command line tool, tested under Wine and **not yet on real Windows**.
-> Try it in a virtual machine first.
+> Zalix is at its first stage: a command line tool. Its full cycle is tested on Windows with a made-up
+> program at every change, but **not yet with many real ones**. Try it in a virtual machine first.
 
 ## What it does
 
@@ -95,7 +96,7 @@ The full plan, with an honest comparison to Bulk Crap Uninstaller, is in [docs/D
 | [`crates/core`](crates/core) | Every decision: matching, confidence, protection, quarantine |
 | [`crates/windows`](crates/windows) | The registry, folders and uninstallers |
 | [`crates/cli`](crates/cli) | The command line |
-| [`tests`](tests) | The full cycle, under Wine |
+| [`tests`](tests) | The full cycle, on Windows and under Wine |
 
 ## Contributing
 

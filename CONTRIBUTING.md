@@ -11,6 +11,7 @@ You need a current stable Rust. On Windows:
 ```sh
 cargo test --workspace
 cargo build --release
+./tests/e2e.ps1   # as administrator, on a test machine only
 ```
 
 On Linux, with `mingw-w64`, Wine and the `x86_64-pc-windows-gnu` target:

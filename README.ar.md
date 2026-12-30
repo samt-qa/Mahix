@@ -6,6 +6,7 @@
 
 **يزيل برامج ويندوز، ويجد ما تركته خلفها ويشرح السبب، وكل تنظيف يمكن التراجع عنه.**
 
+[![CI](https://github.com/samt-qa/Zalix/actions/workflows/ci.yml/badge.svg)](https://github.com/samt-qa/Zalix/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-8A1538.svg)](LICENSE)
 [![Rust](https://img.shields.io/badge/rust-stable-B8963E.svg)](https://www.rust-lang.org)
 [![Platform: Windows](https://img.shields.io/badge/platform-Windows%20x64-informational.svg)](#البناء)
@@ -17,7 +18,7 @@
 <div dir="rtl">
 
 > [!WARNING]
-> ‏Zalix في مرحلته الأولى: أداة سطر أوامر اختُبرت في Wine، **ولم تُجرَّب بعد على ويندوز حقيقي**. جرّبها في جهاز افتراضي أولاً.
+> ‏Zalix في مرحلته الأولى: أداة سطر أوامر. تُختبر دورتها الكاملة على ويندوز ببرنامج وهمي مع كل تغيير، **ولم تُجرَّب بعد مع برامج حقيقية كثيرة**. جرّبها في جهاز افتراضي أولاً.
 
 ## ما يفعله
 
